@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Sign Up – NeuralDesk</title>
+  <link rel="stylesheet" href="css/style.css" />
+  <link rel="stylesheet" href="css/auth.css" />
+</head>
+<body class="auth-body" data-page="signup">
+
+  <div class="auth-layout">
+
+    <aside class="auth-brand glass" aria-hidden="true">
+      <a href="index.html" class="logo">
+        <span class="logo-mark"><i data-lucide="sparkles"></i></span>
+        <span class="logo-text">NeuralDesk</span>
+      </a>
+      <div class="orb orb-small">
+        <span class="orb-ring ring-1"></span>
+        <span class="orb-ring ring-2"></span>
+        <span class="orb-ring ring-3"></span>
+        <span class="orb-core"></span>
+      </div>
+      <h2>Create your workspace.</h2>
+      <p>One account gives you saved conversations, voice tools and personal settings.</p>
+    </aside>
+
+    <section class="auth-card glass" aria-labelledby="signup-title">
+      <a href="index.html" class="back-link"><i data-lucide="arrow-left"></i> Back to home</a>
+
+      <h1 id="signup-title">Create your account</h1>
+      <p class="auth-subtitle">It takes less than a minute.</p>
+
+      <form id="signup-form" class="auth-form" novalidate>
+        <div class="field">
+          <label for="signup-name">Full name</label>
+          <div class="input-wrap">
+            <i data-lucide="user"></i>
+            <input id="signup-name" name="fullName" type="text" autocomplete="name" placeholder="Your full name" maxlength="80" required />
+          </div>
+          <p class="field-error" id="signup-name-error" role="alert"></p>
+        </div>
+
+        <div class="field">
+          <label for="signup-email">Email</label>
+          <div class="input-wrap">
+            <i data-lucide="mail"></i>
+            <input id="signup-email" name="email" type="email" autocomplete="email" placeholder="you@example.com" required />
+          </div>
+          <p class="field-error" id="signup-email-error" role="alert"></p>
+        </div>
+
+        <div class="field">
+          <label for="signup-password">Password</label>
+          <div class="input-wrap">
+            <i data-lucide="lock"></i>
+            <input id="signup-password" name="password" type="password" autocomplete="new-password" placeholder="Create a password" required />
+            <button type="button" class="icon-btn toggle-password" id="toggle-signup-password" aria-label="Show password" aria-pressed="false">
+              <i data-lucide="eye"></i>
+            </button>
+          </div>
+          <p class="hint" id="password-hint">At least 8 characters, with one letter and one number.</p>
+          <p class="field-error" id="signup-password-error" role="alert"></p>
+        </div>
+
+        <div class="field">
+          <label for="signup-confirm">Confirm password</label>
+          <div class="input-wrap">
+            <i data-lucide="lock-keyhole"></i>
+            <input id="signup-confirm" name="confirmPassword" type="password" autocomplete="new-password" placeholder="Repeat your password" required />
+          </div>
+          <p class="field-error" id="signup-confirm-error" role="alert"></p>
+        </div>
+
+        <button type="submit" class="btn btn-primary btn-block" id="signup-submit">Create account</button>
+      </form>
+
+      <p class="auth-switch">Already have an account? <a href="login.html">Login</a></p>
+
+      <div id="form-status" class="form-status" role="status" aria-live="polite"></div>
+    </section>
+
+  </div>
+
+  <div class="toast-container" id="toast-container" aria-live="polite"></div>
+
+  <script src="https://unpkg.com/lucide@0.383.0/dist/umd/lucide.min.js"></script>
+  <script type="module" src="js/main.js"></script>
+  <script type="module" src="js/auth.js"></script>
+</body>
+</html>

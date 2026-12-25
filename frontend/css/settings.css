@@ -1,0 +1,238 @@
+/* ==========================================================================
+   NeuralDesk – Settings page (settings.html)
+   ========================================================================== */
+
+.settings-body {
+  min-height: 100vh;
+}
+
+.settings-header {
+  position: sticky;
+  top: 0;
+  z-index: 20;
+  background: color-mix(in srgb, var(--bg) 80%, transparent);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border-bottom: 1px solid var(--border);
+}
+
+.settings-header-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-4);
+  height: var(--header-height);
+}
+
+.settings-main {
+  max-width: 760px;
+  padding-block: var(--space-6) var(--space-8);
+}
+
+.settings-main > h1 {
+  margin-bottom: var(--space-2);
+}
+
+.settings-main > p {
+  margin-bottom: var(--space-6);
+}
+
+.settings-form {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-5);
+}
+
+.settings-card {
+  padding: var(--space-5);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+}
+
+.settings-card .field {
+  margin-bottom: 0;
+}
+
+.card-header {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  padding-bottom: var(--space-3);
+  border-bottom: 1px solid var(--border);
+}
+
+.card-header h2 {
+  margin: 0;
+  font-size: 1.2rem;
+}
+
+.card-header i,
+.card-header svg {
+  width: 20px;
+  height: 20px;
+  color: var(--cyan);
+}
+
+.profile-summary {
+  display: flex;
+  align-items: center;
+  gap: var(--space-4);
+}
+
+.profile-summary p {
+  margin: 0;
+}
+
+.profile-name {
+  font-family: var(--font-display);
+  font-size: 1.2rem;
+  font-weight: 600;
+}
+
+.toggle-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-4);
+}
+
+.toggle-row p {
+  margin: var(--space-1) 0 0;
+}
+
+.toggle-label {
+  font-weight: 600;
+  color: var(--text);
+  cursor: pointer;
+}
+
+/* Custom switch built on a real checkbox so keyboard and screen readers still work */
+.switch {
+  position: relative;
+  display: inline-block;
+  width: 52px;
+  height: 30px;
+  flex-shrink: 0;
+  cursor: pointer;
+}
+
+.switch input {
+  position: absolute;
+  opacity: 0;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  cursor: pointer;
+  z-index: 1;
+}
+
+.switch-track {
+  position: absolute;
+  inset: 0;
+  border-radius: var(--radius-pill);
+  background: var(--bg-card);
+  border: 1px solid var(--border-strong);
+  transition: background var(--transition), border-color var(--transition);
+}
+
+.switch-track::after {
+  content: "";
+  position: absolute;
+  top: 3px;
+  left: 3px;
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  background: var(--text);
+  transition: transform var(--transition), background var(--transition);
+}
+
+.switch input:checked + .switch-track {
+  background: var(--gradient-main);
+  border-color: transparent;
+  box-shadow: var(--glow);
+}
+
+.switch input:checked + .switch-track::after {
+  transform: translateX(22px);
+  background: #ffffff;
+}
+
+.switch input:focus-visible + .switch-track {
+  outline: 2px solid var(--cyan);
+  outline-offset: 3px;
+}
+
+.switch input:disabled + .switch-track {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.settings-actions {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  align-items: flex-end;
+}
+
+.settings-actions .form-status {
+  margin: 0;
+  align-self: stretch;
+  text-align: right;
+}
+
+.settings-actions .form-status.is-error {
+  color: var(--danger);
+}
+
+.settings-actions .form-status.is-success {
+  color: var(--success);
+}
+
+.settings-buttons {
+  display: flex;
+  gap: var(--space-3);
+}
+
+.danger-card {
+  margin-top: var(--space-6);
+  border-color: rgba(244, 63, 94, 0.3);
+}
+
+.danger-card .card-header i,
+.danger-card .card-header svg {
+  color: var(--danger);
+}
+
+.danger-card .btn {
+  align-self: flex-start;
+}
+
+.settings-card .input-wrap input[readonly] {
+  background: var(--bg-card);
+}
+
+/* Responsive */
+@media (max-width: 600px) {
+  .settings-main {
+    padding-block: var(--space-5) var(--space-7);
+  }
+
+  .settings-actions {
+    align-items: stretch;
+  }
+
+  .settings-actions .form-status {
+    text-align: left;
+  }
+
+  .settings-buttons .btn {
+    width: 100%;
+  }
+
+  .profile-summary {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+}

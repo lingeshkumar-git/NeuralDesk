@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Settings – NeuralDesk</title>
+  <link rel="stylesheet" href="css/style.css" />
+  <link rel="stylesheet" href="css/settings.css" />
+</head>
+<body class="settings-body" data-page="settings">
+
+  <header class="settings-header">
+    <div class="container settings-header-inner">
+      <a href="dashboard.html" class="back-link"><i data-lucide="arrow-left"></i> Back to workspace</a>
+      <a href="dashboard.html" class="logo" aria-label="NeuralDesk workspace">
+        <span class="logo-mark"><i data-lucide="sparkles"></i></span>
+        <span class="logo-text">NeuralDesk</span>
+      </a>
+    </div>
+  </header>
+
+  <main class="container settings-main">
+    <h1>Settings</h1>
+    <p class="muted">Manage your profile, appearance and voice preferences.</p>
+
+    <form id="settings-form" class="settings-form" novalidate>
+
+      <!-- Profile -->
+      <section class="settings-card glass" aria-labelledby="profile-title">
+        <header class="card-header">
+          <i data-lucide="user-round"></i>
+          <h2 id="profile-title">Profile</h2>
+        </header>
+
+        <div class="profile-summary">
+          <div class="avatar avatar-lg" id="settings-avatar" aria-hidden="true">N</div>
+          <div>
+            <p class="profile-name" id="settings-display-name">Loading…</p>
+            <p class="muted" id="settings-created">Member since: –</p>
+          </div>
+        </div>
+
+        <div class="field">
+          <label for="settings-name">Full name</label>
+          <div class="input-wrap">
+            <i data-lucide="user"></i>
+            <input id="settings-name" name="fullName" type="text" maxlength="80" autocomplete="name" required />
+          </div>
+          <p class="field-error" id="settings-name-error" role="alert"></p>
+        </div>
+
+        <div class="field">
+          <label for="settings-email">Email</label>
+          <div class="input-wrap">
+            <i data-lucide="mail"></i>
+            <input id="settings-email" name="email" type="email" readonly />
+          </div>
+          <p class="hint">Your email is used for login and cannot be changed here.</p>
+        </div>
+      </section>
+
+      <!-- Appearance -->
+      <section class="settings-card glass" aria-labelledby="appearance-title">
+        <header class="card-header">
+          <i data-lucide="palette"></i>
+          <h2 id="appearance-title">Appearance</h2>
+        </header>
+
+        <div class="field">
+          <label for="theme-select">Theme</label>
+          <div class="input-wrap select-wrap">
+            <i data-lucide="sun-moon"></i>
+            <select id="theme-select" name="theme">
+              <option value="system">System default</option>
+              <option value="dark">Dark</option>
+              <option value="light">Light</option>
+            </select>
+          </div>
+        </div>
+      </section>
+
+      <!-- Voice -->
+      <section class="settings-card glass" aria-labelledby="voice-title">
+        <header class="card-header">
+          <i data-lucide="audio-lines"></i>
+          <h2 id="voice-title">Voice</h2>
+        </header>
+
+        <div class="toggle-row">
+          <div>
+            <label for="voice-toggle" class="toggle-label">Read AI replies aloud</label>
+            <p class="hint">Uses your browser's built-in speech synthesis.</p>
+          </div>
+          <label class="switch">
+            <input type="checkbox" id="voice-toggle" name="voiceEnabled" role="switch" aria-describedby="voice-support" />
+            <span class="switch-track" aria-hidden="true"></span>
+          </label>
+        </div>
+        <p class="hint" id="voice-support" role="status"></p>
+      </section>
+
+      <div class="settings-actions">
+        <p class="form-status" id="settings-status" role="status" aria-live="polite"></p>
+        <div class="settings-buttons">
+          <button type="submit" class="btn btn-primary" id="save-settings-btn">
+            <i data-lucide="save"></i> Save settings
+          </button>
+        </div>
+      </div>
+    </form>
+
+    <!-- Account -->
+    <section class="settings-card glass danger-card" aria-labelledby="account-title">
+      <header class="card-header">
+        <i data-lucide="shield"></i>
+        <h2 id="account-title">Account</h2>
+      </header>
+      <p class="muted">Sign out of NeuralDesk on this device.</p>
+      <button type="button" class="btn btn-danger" id="settings-logout-btn">
+        <i data-lucide="log-out"></i> Logout
+      </button>
+    </section>
+  </main>
+
+  <div class="toast-container" id="toast-container" aria-live="polite"></div>
+
+  <script src="https://unpkg.com/lucide@0.383.0/dist/umd/lucide.min.js"></script>
+  <script type="module" src="js/main.js"></script>
+  <script type="module" src="js/settings.js"></script>
+</body>
+</html>

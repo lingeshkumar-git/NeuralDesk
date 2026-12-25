@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Workspace – NeuralDesk</title>
+  <link rel="stylesheet" href="css/style.css" />
+  <link rel="stylesheet" href="css/dashboard.css" />
+</head>
+<body class="app-body" data-page="dashboard">
+
+  <div class="app-shell">
+
+    <!-- Sidebar -->
+    <aside class="sidebar" id="sidebar" aria-label="Sidebar">
+      <div class="sidebar-top">
+        <a href="dashboard.html" class="logo" aria-label="NeuralDesk workspace">
+          <span class="logo-mark"><i data-lucide="sparkles"></i></span>
+          <span class="logo-text">NeuralDesk</span>
+        </a>
+        <button type="button" class="icon-btn sidebar-close" id="sidebar-close" aria-label="Close sidebar">
+          <i data-lucide="x"></i>
+        </button>
+      </div>
+
+      <button type="button" class="btn btn-primary btn-block" id="new-chat-btn">
+        <i data-lucide="plus"></i> New Chat
+      </button>
+
+      <label class="search-wrap">
+        <i data-lucide="search"></i>
+        <span class="sr-only">Search chats</span>
+        <input type="search" id="chat-search" placeholder="Search chats" autocomplete="off" />
+      </label>
+
+      <nav class="conversation-nav" aria-label="Recent conversations">
+        <p class="section-label">Recent</p>
+        <ul id="conversation-list" class="conversation-list"></ul>
+        <p id="conversation-empty" class="empty-note hidden">No conversations yet. Start one with New Chat.</p>
+      </nav>
+
+      <div class="sidebar-bottom">
+        <a href="settings.html" class="sidebar-link">
+          <i data-lucide="settings"></i><span>Settings</span>
+        </a>
+
+        <div class="user-card">
+          <div class="avatar" id="user-avatar" aria-hidden="true">N</div>
+          <div class="user-meta">
+            <span class="user-name" id="user-name">Loading…</span>
+            <span class="user-email muted" id="user-email"></span>
+          </div>
+        </div>
+
+        <button type="button" class="sidebar-link danger" id="logout-btn">
+          <i data-lucide="log-out"></i><span>Logout</span>
+        </button>
+      </div>
+    </aside>
+
+    <div class="sidebar-overlay hidden" id="sidebar-overlay"></div>
+
+    <!-- Main workspace -->
+    <main class="workspace" id="workspace">
+
+      <header class="workspace-header">
+        <button type="button" class="icon-btn sidebar-open" id="sidebar-open" aria-label="Open sidebar" aria-controls="sidebar">
+          <i data-lucide="menu"></i>
+        </button>
+        <h1 class="conversation-title" id="conversation-title">New conversation</h1>
+        <span class="status-pill" id="connection-status">Ready</span>
+      </header>
+
+      <section class="welcome" id="welcome" aria-labelledby="welcome-title">
+        <div class="orb">
+          <span class="orb-ring ring-1"></span>
+          <span class="orb-ring ring-2"></span>
+          <span class="orb-ring ring-3"></span>
+          <span class="orb-core"></span>
+          <span class="orb-particle particle-1"></span>
+          <span class="orb-particle particle-2"></span>
+          <span class="orb-particle particle-3"></span>
+          <span class="orb-particle particle-4"></span>
+        </div>
+        <h2 id="welcome-title">How can I help you today?</h2>
+        <p class="muted">Ask a question, type a request or tap the microphone to speak.</p>
+
+        <div class="suggestions" role="list">
+          <button type="button" class="suggestion-card" data-prompt="Explain how a REST API works with a simple example." role="listitem">
+            <i data-lucide="code-2"></i><span>Explain how a REST API works</span>
+          </button>
+          <button type="button" class="suggestion-card" data-prompt="Give me 5 project ideas for a final-year Python student." role="listitem">
+            <i data-lucide="lightbulb"></i><span>Suggest 5 Python project ideas</span>
+          </button>
+          <button type="button" class="suggestion-card" data-prompt="Summarize the key differences between HTML, CSS and JavaScript." role="listitem">
+            <i data-lucide="file-text"></i><span>Compare HTML, CSS and JavaScript</span>
+          </button>
+          <button type="button" class="suggestion-card" data-prompt="Help me write a polite email asking for an internship interview." role="listitem">
+            <i data-lucide="mail"></i><span>Draft a polite internship email</span>
+          </button>
+        </div>
+      </section>
+
+      <section class="messages hidden" id="messages" aria-live="polite" aria-label="Conversation messages"></section>
+
+      <div class="thinking hidden" id="thinking-indicator" role="status">
+        <span class="dots" aria-hidden="true"><span></span><span></span><span></span></span>
+        <span>NeuralDesk is thinking…</span>
+      </div>
+
+      <form class="composer" id="composer" autocomplete="off">
+        <div class="composer-box">
+          <label for="chat-input" class="sr-only">Message NeuralDesk</label>
+          <textarea id="chat-input" rows="1" maxlength="4000" placeholder="Ask NeuralDesk anything…"></textarea>
+          <div class="composer-actions">
+            <button type="button" class="icon-btn" id="clear-input-btn" aria-label="Clear input">
+              <i data-lucide="eraser"></i>
+            </button>
+            <button type="button" class="icon-btn" id="mic-btn" aria-label="Start voice input" aria-pressed="false">
+              <i data-lucide="mic"></i>
+            </button>
+            <button type="submit" class="icon-btn btn-send" id="send-btn" aria-label="Send message">
+              <i data-lucide="send"></i>
+            </button>
+          </div>
+        </div>
+        <p class="voice-status" id="voice-status" role="status"></p>
+        <p class="composer-hint">Enter to send · Shift + Enter for a new line</p>
+      </form>
+
+    </main>
+  </div>
+
+  <!-- Template used by chat.js to build each message safely -->
+  <template id="message-template">
+    <article class="message">
+      <div class="message-avatar" aria-hidden="true"></div>
+      <div class="message-body">
+        <div class="message-bubble"></div>
+        <div class="message-meta">
+          <time class="message-time"></time>
+          <button type="button" class="icon-btn small copy-btn" aria-label="Copy response">
+            <i data-lucide="copy"></i>
+          </button>
+          <button type="button" class="icon-btn small regen-btn" aria-label="Regenerate response">
+            <i data-lucide="refresh-cw"></i>
+          </button>
+          <button type="button" class="icon-btn small speak-btn" aria-label="Listen to response">
+            <i data-lucide="volume-2"></i>
+          </button>
+        </div>
+      </div>
+    </article>
+  </template>
+
+  <!-- Rename dialog -->
+  <dialog id="rename-dialog" class="modal">
+    <form method="dialog" id="rename-form" class="modal-body">
+      <h2>Rename conversation</h2>
+      <label for="rename-input" class="sr-only">New title</label>
+      <input id="rename-input" type="text" maxlength="120" required />
+      <p class="field-error" id="rename-error" role="alert"></p>
+      <div class="modal-actions">
+        <button type="button" class="btn btn-ghost" id="rename-cancel">Cancel</button>
+        <button type="submit" class="btn btn-primary" id="rename-save">Save</button>
+      </div>
+    </form>
+  </dialog>
+
+  <!-- Delete confirmation dialog -->
+  <dialog id="delete-dialog" class="modal">
+    <div class="modal-body">
+      <h2>Delete conversation?</h2>
+      <p class="muted">This removes the conversation and all its messages. This cannot be undone.</p>
+      <div class="modal-actions">
+        <button type="button" class="btn btn-ghost" id="delete-cancel">Cancel</button>
+        <button type="button" class="btn btn-danger" id="delete-confirm">Delete</button>
+      </div>
+    </div>
+  </dialog>
+
+  <div class="toast-container" id="toast-container" aria-live="polite"></div>
+
+  <script src="https://unpkg.com/lucide@0.383.0/dist/umd/lucide.min.js"></script>
+  <script type="module" src="js/main.js"></script>
+  <script type="module" src="js/dashboard.js"></script>
+</body>
+</html>
