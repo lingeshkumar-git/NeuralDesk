@@ -7,7 +7,7 @@
 import { supabase, getSession } from "./supabase.js";
 import { formatTime, showToast } from "./main.js";
 
-const API_BASE = "http://127.0.0.1:5000";
+const API_BASE = "https://neural-desk-flame.vercel.app";
 const MAX_TITLE_LENGTH = 60;
 
 let activeConversationId = null;
