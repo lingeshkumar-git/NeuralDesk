@@ -12,6 +12,7 @@ checks conversation ownership, and asks Gemini for the reply.
 
 import logging
 import uuid
+from datetime import datetime, timezone
 from pathlib import Path
 
 from dotenv import load_dotenv
@@ -42,6 +43,18 @@ SYSTEM_INSTRUCTION = (
     "Answer clearly and directly. Use short paragraphs and bullet points when they help. "
     "Put code in fenced Markdown code blocks with the language name."
 )
+
+def build_system_instruction():
+    """Adds today's date and asks Gemini to search for live information."""
+    now = datetime.now(timezone.utc).strftime("%A, %B %d, %Y, %H:%M UTC")
+    return (
+        SYSTEM_INSTRUCTION
+        + f" The current date and time is {now}. "
+        + "For questions about current events, news, weather, prices or anything "
+        + "that changes over time, use Google Search to find up-to-date answers "
+        + "and mention that the information came from a web search."
+    )
+
 
 logging.basicConfig(level=logging.INFO)
 log = logging.getLogger("neuraldesk")
@@ -191,8 +204,9 @@ def ask_gemini(contents):
             model=GEMINI_MODEL,
             contents=contents,
             config=types.GenerateContentConfig(
-                system_instruction=SYSTEM_INSTRUCTION,
+                system_instruction=build_system_instruction(),
                 temperature=0.7,
+                tools=[types.Tool(google_search=types.GoogleSearch())],
             ),
         )
     except Exception:
