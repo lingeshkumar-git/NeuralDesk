@@ -206,7 +206,6 @@ def ask_gemini(contents):
             config=types.GenerateContentConfig(
                 system_instruction=build_system_instruction(),
                 temperature=0.7,
-                tools=[types.Tool(google_search=types.GoogleSearch())],
             ),
         )
     except Exception:
